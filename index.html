@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shehzadi Hoorain | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Background Glow */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:rgba(162,0,255,0.25);
+    filter:blur(120px);
+    top:-150px;
+    left:-100px;
+    z-index:-1;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:rgba(98,0,255,0.20);
+    filter:blur(120px);
+    bottom:-200px;
+    right:-100px;
+    z-index:-1;
+}
+
+/* Navbar */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    padding:20px 8%;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,0.4);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    color:#c86bff;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+    font-size:15px;
+}
+
+nav ul li a:hover{
+    color:#c86bff;
+}
+
+/* Hero Section */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 8%;
+    flex-wrap:wrap;
+    position:relative;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.hero-content h3{
+    font-size:26px;
+    margin-bottom:10px;
+    color:#d8d8d8;
+}
+
+.hero-content h1{
+    font-size:75px;
+    line-height:1.1;
+    margin-bottom:15px;
+    background:linear-gradient(to right,#ffffff,#b95cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-content h2{
+    font-size:32px;
+    color:#c86bff;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    color:#bfbfbf;
+    line-height:1.9;
+    font-size:16px;
+}
+
+.hero-buttons{
+    margin-top:35px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.4s;
+}
+
+.primary-btn{
+    background:linear-gradient(45deg,#7a00ff,#c86bff);
+    color:white;
+    box-shadow:0 0 25px rgba(183,0,255,0.5);
+}
+
+.primary-btn:hover{
+    transform:translateY(-5px);
+}
+
+.secondary-btn{
+    border:2px solid #a855f7;
+    color:white;
+}
+
+.secondary-btn:hover{
+    background:#a855f7;
+}
+
+/* Animated Circle */
+
+.hero-image{
+    position:relative;
+}
+
+.circle{
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    background:linear-gradient(45deg,#6d00ff,#c86bff);
+    box-shadow:
+    0 0 60px #7b00ff,
+    0 0 120px rgba(123,0,255,0.6);
+    animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-25px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* Sections */
+
+section{
+    padding:120px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:45px;
+    color:#c86bff;
+}
+
+/* Glass Cards */
+
+.glass-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border-radius:25px;
+    padding:35px;
+    transition:0.4s;
+}
+
+.glass-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 35px rgba(168,85,247,0.4);
+}
+
+/* About */
+
+.about-content{
+    display:grid;
+    grid-template-columns:1fr;
+}
+
+/* Skills */
+
+.skills-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.skill-box h3{
+    margin-bottom:15px;
+}
+
+.progress-bar{
+    width:100%;
+    height:10px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar span{
+    display:block;
+    height:100%;
+    background:linear-gradient(to right,#7a00ff,#c86bff);
+}
+
+/* Projects */
+
+.projects-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.project-card h3{
+    margin-bottom:15px;
+    color:#dba7ff;
+}
+
+.project-card p{
+    color:#cccccc;
+    line-height:1.8;
+}
+
+/* Contact */
+
+.contact-box{
+    text-align:center;
+}
+
+.contact-box p{
+    margin:15px 0;
+    color:#d1d1d1;
+}
+
+/* Footer */
+
+footer{
+    padding:30px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.08);
+    color:#999;
+}
+
+/* Cursor */
+
+.cursor{
+    width:22px;
+    height:22px;
+    border:2px solid #c86bff;
+    border-radius:50%;
+    position:fixed;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    z-index:9999;
+    transition:0.1s;
+}
+
+/* Responsive */
+
+@media(max-width:950px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero{
+        flex-direction:column;
+        justify-content:center;
+        text-align:center;
+        padding-top:150px;
+    }
+
+    .hero-content h1{
+        font-size:52px;
+    }
+
+    .hero-content h2{
+        font-size:25px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .hero-image{
+        margin-top:60px;
+    }
+
+    .circle{
+        width:260px;
+        height:260px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<header>
+
+<nav>
+
+<div class="logo">Hoorain.</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<!-- Hero -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h3>Hello, I'm</h3>
+
+<h1>Shehzadi Hoorain</h1>
+
+<h2><span class="typing"></span></h2>
+
+<p>
+A passionate Muslim student, graphic designer, and web developer who loves creating modern digital experiences with creativity and animation.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#projects" class="btn primary-btn">View Projects</a>
+
+<a href="#contact" class="btn secondary-btn">Contact Me</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+<div class="circle"></div>
+</div>
+
+</section>
+
+<!-- About -->
+
+<section id="about">
+
+<div class="section-title">
+<h2>About Me</h2>
+</div>
+
+<div class="about-content">
+
+<div class="glass-card">
+
+<p>
+I'm Shehzadi Hoorain, a 15-year-old creative student passionate about graphic designing and web development. I love creating premium websites, modern UI designs, and stylish digital experiences with animations and creativity.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Skills -->
+
+<section id="skills">
+
+<div class="section-title">
+<h2>My Skills</h2>
+</div>
+
+<div class="skills-container">
+
+<div class="glass-card skill-box">
+
+<h3>Graphic Design</h3>
+
+<div class="progress-bar">
+<span style="width:90%"></span>
+</div>
+
+</div>
+
+<div class="glass-card skill-box">
+
+<h3>Web Development</h3>
+
+<div class="progress-bar">
+<span style="width:85%"></span>
+</div>
+
+</div>
+
+<div class="glass-card skill-box">
+
+<h3>UI / UX Design</h3>
+
+<div class="progress-bar">
+<span style="width:80%"></span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Projects -->
+
+<section id="projects">
+
+<div class="section-title">
+<h2>Projects</h2>
+</div>
+
+<div class="projects-container">
+
+<div class="glass-card project-card">
+
+<h3>Furniture Website</h3>
+
+<p>
+Modern animated furniture website with luxury black and purple UI design.
+</p>
+
+</div>
+
+<div class="glass-card project-card">
+
+<h3>Portfolio Website</h3>
+
+<p>
+Creative responsive personal portfolio with glowing animations and premium effects.
+</p>
+
+</div>
+
+<div class="glass-card project-card">
+
+<h3>Graphic Design Work</h3>
+
+<p>
+Creative logos, social media posts, banners, and branding designs.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+<div class="section-title">
+<h2>Contact Me</h2>
+</div>
+
+<div class="glass-card contact-box">
+
+<p>Email: your@email.com</p>
+
+<p>Instagram: @yourusername</p>
+
+<p>TikTok: @yourusername</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Shehzadi Hoorain | All Rights Reserved
+</p>
+
+</footer>
+
+<script>
+
+/* Typing Effect */
+
+const typing = document.querySelector('.typing');
+
+const words = [
+'Graphic Designer',
+'Web Developer',
+'Creative Student'
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let currentWord = '';
+let deleting = false;
+
+function typeEffect(){
+
+    currentWord = words[wordIndex];
+
+    if(!deleting){
+        typing.textContent = currentWord.substring(0,charIndex + 1);
+        charIndex++;
+    }
+
+    else{
+        typing.textContent = currentWord.substring(0,charIndex - 1);
+        charIndex--;
+    }
+
+    if(!deleting && charIndex === currentWord.length){
+
+        deleting = true;
+
+        setTimeout(typeEffect,1000);
+
+        return;
+    }
+
+    if(deleting && charIndex === 0){
+
+        deleting = false;
+
+        wordIndex++;
+
+        if(wordIndex === words.length){
+            wordIndex = 0;
+        }
+
+    }
+
+    setTimeout(typeEffect,deleting ? 60 : 120);
+
+}
+
+typeEffect();
+
+/* Cursor */
+
+const cursor = document.querySelector('.cursor');
+
+window.addEventListener('mousemove',(e)=>{
+
+    cursor.style.left = e.clientX + 'px';
+
+    cursor.style.top = e.clientY + 'px';
+
+});
+
+</script>
+
+</body>
+</html>
